@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and reach</title>
+<style>
+  :root { --bg: #ffffff; --fg: #000000; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #000000; --fg: #ffffff; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 0 16px;
+  }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 0 32px;
+  }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 24px; }
+  h2 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    margin-bottom: 8px;
+  }
+  p { font-size: 15px; line-height: 1.4; }
+  .small { font-size: 12.5px; line-height: 1.4; }
+  a { color: var(--fg); text-decoration: underline; }
+  section { padding: 24px 0; border-top: 1px solid var(--fg); }
+  .intro { margin-bottom: 24px; }
+
+  /* Bordered setting row with a switch */
+  .setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--fg);
+    border-radius: 12px;
+    padding: 20px 16px;
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+  .switch { position: relative; width: 40px; height: 24px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .slider {
+    position: absolute; inset: 0;
+    background: var(--bg);
+    border: 1.5px solid var(--fg);
+    border-radius: 24px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 16px; height: 16px;
+    left: 2.5px; top: 2.5px;
+    background: var(--fg);
+    border-radius: 50%;
+    transition: transform .2s, background .2s;
+  }
+  .switch input:checked + .slider { background: var(--fg); }
+  .switch input:checked + .slider::before { background: var(--bg); transform: translateX(16px); }
+
+  /* Checkbox options */
+  .option {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    column-gap: 12px;
+    margin-top: 20px;
+  }
+  .option input {
+    appearance: none;
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--fg);
+    border-radius: 4px;
+    background: var(--bg);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    margin-top: 1px;
+  }
+  .option input::after {
+    content: "";
+    width: 9px; height: 5px;
+    border-left: 2px solid var(--bg);
+    border-bottom: 2px solid var(--bg);
+    transform: rotate(-45deg) translate(1px, -1px);
+    opacity: 0;
+  }
+  .option input:checked { background: var(--fg); }
+  .option input:checked::after { opacity: 1; }
+  .option label {
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .option .small { grid-column: 2; margin-top: 4px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--fg);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+
+  .notice {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    column-gap: 12px;
+    border: 1px solid var(--fg);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 24px;
+  }
+  .notice svg { margin-top: 2px; }
+  .notice strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .notice a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+  .button {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--fg);
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .button:hover { background: var(--bg); color: var(--fg); }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+</style>
+</head>
+<body>
+  <main>
+    <form onsubmit="event.preventDefault()">
+      <h1>Privacy and reach</h1>
+
+      <p class="intro"><strong>Choose how people can find your profile and posts.</strong> Several features in Social Media can help you reach more people when they’re turned on. Take a moment to check that these settings suit the way you use it.</p>
+
+      <section>
+        <h2>Reach</h2>
+        <p>Decide whether new people can discover and follow you. Should your posts show up on the Explore screen? Should others see you in their follow suggestions? Do you want to approve new followers yourself, or accept everyone automatically?</p>
+
+        <div class="option">
+          <input type="checkbox" id="discover">
+          <label for="discover">#Feature me in discovery experiences <span class="badge">Recommended</span></label>
+          <p class="small">Other users may include you in collections they create. You and your public posts may also be suggested to people in other discovery features across Social Media.</p>
+        </div>
+
+        <div class="option">
+          <input type="checkbox" id="autoaccept" checked>
+          <label for="autoaccept">Automatically accept new followers</label>
+          <p class="small">People can follow you without sending a request first. Uncheck this to review each follow request and decide whether to accept it.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Search</h2>
+        <p>Decide how people can find you. Should people be able to find you by what you’ve posted publicly? Should people outside Social Media find your profile through web search? Note that public information can’t be guaranteed to stay out of every search engine.</p>
+
+        <div class="option">
+          <input type="checkbox" id="postsearch">
+          <label for="postsearch">Include public posts in search results</label>
+          <p class="small">Your public posts may show up in search on Social Media. People who have interacted with your posts may still be able to find them in search.</p>
+        </div>
+
+        <div class="option">
+          <input type="checkbox" id="engines" checked>
+          <label for="engines">Include profile page in search engines</label>
+          <p class="small">Your profile page may show up in results from web search engines.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Privacy</h2>
+        <p>Decide how much you share to help others. People find interesting profiles and useful apps by browsing who others follow and which apps they post from, but you can keep this hidden if you prefer.</p>
+
+        <div class="option">
+          <input type="checkbox" id="showapp" checked>
+          <label for="showapp">Display from which app you sent a post</label>
+          <p class="small">You’ll still be able to see which app published your post either way.</p>
+        </div>
+
+        <div class="notice">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.8" r=".9" fill="currentColor"/></svg>
+          <div>
+            <strong>There’s a new profile editing experience</strong>
+            <p class="small">Whether to show your follows and followers is now set directly from your profile.</p>
+          </div>
+          <a href="#">Go there</a>
+        </div>
+      </section>
+
+      <button type="submit" class="button">Save changes</button>
+    </form>
+  </main>
+</body>
+</html>
